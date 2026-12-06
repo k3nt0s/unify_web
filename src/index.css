@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+  }
+  
+  body {
+    @apply bg-brand-darker text-white font-sans antialiased overflow-x-hidden;
+    background-image: 
+      radial-gradient(ellipse at top, rgba(230, 57, 70, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom, rgba(255, 107, 53, 0.05) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  /* Скроллбар в стиле CS2 */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0a0a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #e63946, #ff6b35);
+    border-radius: 5px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #ff4757, #ff8c42);
+  }
+
+  /* Выделение текста */
+  ::selection {
+    background: rgba(230, 57, 70, 0.4);
+    color: #fff;
+  }
+}
+
+@layer components {
+  /* Стеклянная карточка (glassmorphism) */
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-sm;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  }
+
+  /* HUD-уголки */
+  .hud-corner {
+    @apply relative;
+  }
+  .hud-corner::before,
+  .hud-corner::after {
+    content: '';
+    @apply absolute w-4 h-4 border-brand-red border-2 pointer-events-none;
+  }
+  .hud-corner::before {
+    @apply top-0 left-0 border-r-0 border-b-0;
+  }
+  .hud-corner::after {
+    @apply bottom-0 right-0 border-l-0 border-t-0;
+  }
+
+  /* Кнопка с неоновым свечением */
+  .btn-neon {
+    @apply relative px-8 py-3 font-display font-bold uppercase tracking-wider text-sm
+           border-2 border-brand-red bg-brand-red/10 text-white
+           transition-all duration-300 overflow-hidden;
+  }
+  .btn-neon:hover {
+    @apply bg-brand-red text-white shadow-red-glow;
+  }
+  .btn-neon-outline {
+    @apply relative px-8 py-3 font-display font-bold uppercase tracking-wider text-sm
+           border-2 border-white/30 bg-transparent text-white
+           transition-all duration-300 overflow-hidden;
+  }
+  .btn-neon-outline:hover {
+    @apply border-brand-red text-brand-red shadow-red-glow-sm;
+  }
+
+  /* Тактический разделитель */
+  .tactical-divider {
+    @apply flex items-center gap-4 my-8;
+  }
+  .tactical-divider::before,
+  .tactical-divider::after {
+    content: '';
+    @apply flex-1 h-px bg-gradient-to-r from-transparent via-brand-red/50 to-transparent;
+  }
+}
+
+/* Анимация появления при скролле */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Grid overlay (как в CS2 HUD) */
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(230, 57, 70, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(230, 57, 70, 0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Scan line эффект */
+.scanline::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(180deg, 
+    transparent 0%, 
+    rgba(230, 57, 70, 0.1) 50%, 
+    transparent 100%);
+  animation: scan 8s linear infinite;
+  pointer-events: none;
+}
